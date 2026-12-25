@@ -4,6 +4,7 @@ import { Auth } from "./auth"
 import { Brand } from "./components"
 import Market from "./market"
 import "./globals.css"
+import "./discovery.css"
 const root = createRoot(document.getElementById("root")!)
 function notice(title: string, body: React.ReactNode) {
   root.render(
