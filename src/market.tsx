@@ -46,6 +46,7 @@ import {
   college,
   languages,
 } from "./catalog"
+import { countFiles } from "./plural"
 const titles: Record<string, string> = {
   auth: "حساب دَفتر",
   account: "حسابي",
@@ -334,12 +335,12 @@ export default function Market({
           if (fid && /^[0-9a-f-]{36}$/.test(fid)) {
             history.replaceState({}, "", "/file/" + fid)
             setID(fid)
-            if (confirmed) tell("تم تأكيد بريدك وتسجيل دخولك")
+            if (confirmed) tell("تأكّد بريدك وسُجّل دخولك")
             return
           }
           if (Object.hasOwn(titles, dest) && canOpenPanel(x, dest) && (dest !== "cart" || payment)) open(dest)
           else show("account")
-          if (confirmed) tell("تم تأكيد بريدك وتسجيل دخولك")
+          if (confirmed) tell("تأكّد بريدك وسُجّل دخولك")
         }
       })
       .catch(() => err(true))
@@ -428,7 +429,7 @@ export default function Market({
     const on = !d[list].includes(p.id)
     send(
       { action: "select", id: p.id, list, on },
-      on ? (list === "cart" ? "أُضيف إلى السلّة" : "تم الحفظ في المفضّلة") : "تمّت الإزالة",
+      on ? (list === "cart" ? "أُضيف إلى السلّة" : "حُفظ في المفضّلة") : "أُزيل",
       list === "cart" && on ? "cart" : undefined,
     )
   }
@@ -762,7 +763,7 @@ export default function Market({
                 )}
               </div>
               <div className="row results">
-                <strong>{result.total} ملف</strong>
+                <strong>{countFiles(result.total)}</strong>
                 <Select
                   label="ترتيب"
                   icon={<ArrowDownWideNarrow />}

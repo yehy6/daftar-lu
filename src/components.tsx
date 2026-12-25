@@ -1,4 +1,3 @@
-"use client"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import {
   ChevronDown,
@@ -28,6 +27,7 @@ import {
   type Product,
   price,
 } from "./catalog"
+import { countPages } from "./plural"
 export const labels: Record<string, string> = {
   invited: "بانتظار الانضمام",
   pending: "قيد الانتظار",
@@ -207,7 +207,7 @@ export function Card({
           </span>
           <span>
             <Files />
-            {p.pages === 2 ? "صفحتان" : p.pages + " صفحة"}
+            {countPages(p.pages)}
           </span>
         </div>
         <div className="price">
@@ -424,7 +424,7 @@ export function FileInfo({
         </span>
         <span>
           <Files />
-          PDF · {p.pages === 2 ? "صفحتان" : p.pages + " صفحة"}
+          PDF · {countPages(p.pages)}
         </span>
       </div>
       <small>
