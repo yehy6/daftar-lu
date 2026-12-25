@@ -159,12 +159,10 @@ export function Auth({
                 try {
                   await login(mail, pwd)
                 } catch (err) {
-                  const error = err as {
-                    status?: number
-                    cause?: { status?: number; response?: { status?: number } }
-                  }
-                  const status = error.status ?? error.cause?.status ?? error.cause?.response?.status
-                  if (privateOnly || pwd.length < 10 || ![400, 401].includes(status || 0)) throw err
+                  // Legacy accounts live in the members table, not in Identity, and
+                  // Identity may reject them without a status code, so give the members
+                  // endpoint a chance before reporting the failure.
+                  if (privateOnly) throw err
                   await accountRequest("login", { email: mail, password: pwd })
                 }
               }
@@ -289,3 +287,4 @@ export function Auth({
     </div>
   )
 }
+
