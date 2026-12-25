@@ -1,0 +1,1 @@
+{"compilerOptions":{"target":"ES2023","module":"ESNext","strict":true,"esModuleInterop":true,"moduleResolution":"Bundler","noEmit":true,"skipLibCheck":true,"jsx":"react-jsx","lib":["ES2023","DOM","DOM.Iterable"],"types":["node","vite/client"]},"include":["src","netlify","server","tests"]}
