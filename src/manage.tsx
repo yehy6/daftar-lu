@@ -107,7 +107,7 @@ function Manuscripts({ files, admin, send }: { files: Product[]; admin?: boolean
             <bdi>${((p.gross || 0) / 100).toFixed(2)}</bdi>
           </small>
           {shown === p.id && <FileInfo p={p} />}
-          {editing === p.id && p.status === "review" && !admin && (
+          {editing === p.id && (p.status === "review" || p.status === "published") && !admin && (
             <form
               className="stack"
               onSubmit={async (ev) => {
@@ -200,6 +200,11 @@ function Manuscripts({ files, admin, send }: { files: Product[]; admin?: boolean
                   حذف المسوّدة
                 </button>
               </>
+            )}
+            {!admin && p.status === "published" && editing !== p.id && (
+              <button className="secondary" onClick={() => edit(p.id)}>
+                تعديل
+              </button>
             )}
             {!admin && p.status === "published" && !p.archive_requested && (
               <button
