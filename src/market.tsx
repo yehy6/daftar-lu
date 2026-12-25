@@ -366,7 +366,9 @@ export default function Market({
       .querySelector('meta[name="robots"]')
       ?.setAttribute(
         "content",
-        ["/", "/explore", "/contact"].includes(location.pathname) ? "index,follow" : "noindex,nofollow",
+        ["/", "/explore", "/contact"].includes(location.pathname) || /^\/file\/[a-f0-9-]{36}$/.test(location.pathname)
+          ? "index,follow"
+          : "noindex,nofollow",
       )
   }, [fileId, explore, popup, filter])
   function go(f?: Partial<Filters>, featured = false) {
@@ -1223,3 +1225,4 @@ export default function Market({
     </>
   )
 }
+

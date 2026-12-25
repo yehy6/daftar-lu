@@ -270,7 +270,7 @@ async function submit(e: Env, a: Actor, b: Data) {
   if (b.rights !== "yes") reject("أكّد حقّك بنشر المحتوى.")
   const id = crypto.randomUUID(),
     key = "pdf/" + id
-  const name = a.owner ? "دَفتر" : profile!.name
+  const name = a.owner ? "دَفتر" : profile?.name || a.name
   const { bytes, pages } = await validateDocument(b.file)
   const params = [
     id,
@@ -718,3 +718,4 @@ export async function download(e: Env, a: Actor | null, id: string) {
     },
   })
 }
+

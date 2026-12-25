@@ -56,9 +56,11 @@ export default async function handler(req: Request, ctx: Context) {
     .replaceAll(site + '/"', site + "/file/" + id + '"')
     .replaceAll(/مكتبة جامعية للطلّاب[^"]*\./g, () => description)
     .replaceAll("دَفتر | مكتبتك الجامعيّة", () => title)
+    .replaceAll(site + "/campus.webp", () => site + "/preview/" + id + "/1")
     .replace(
       "<span>جارٍ تحميل دَفتر…</span>",
       () => "<h1>" + escape(f.title) + "</h1><p>" + description + "</p>",
     )
   return page(html)
 }
+

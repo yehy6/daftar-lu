@@ -191,7 +191,7 @@ export function FilePage({
               <Heart fill={saved ? "currentColor" : "none"} />
               {saved ? "محفوظ" : "حفظ"}
             </button>
-            <a className="text" href="#preview">
+            <a className="text" href={"/preview/" + p.id + "/1"} target="_blank" rel="noopener noreferrer">
               معاينة PDF
             </a>
           </div>
@@ -221,3 +221,4 @@ export function FilePage({
     </article>
   )
 }
+
