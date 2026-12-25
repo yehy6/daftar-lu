@@ -18,7 +18,7 @@ export async function verifiedIdentity(ctx: Context) {
   }).catch(() => null)
   if (response && [400, 401, 403].includes(response.status)) return null
   if (!response?.ok) reject("تعذّر التحقّق من الجلسة. أعد المحاولة.", 503)
-  const profile = await response.json()
+  const profile = await response.json().catch(() => reject("تعذّر التحقّق من الجلسة. أعد المحاولة.", 503))
   if (
     typeof profile?.id !== "string" ||
     !profile.id ||
@@ -28,7 +28,10 @@ export async function verifiedIdentity(ctx: Context) {
     !profile.confirmed_at
   )
     return null
-  if (profile.app_metadata?.provider !== "google" && (await getSettings()).autoconfirm !== false) return null
+  if (profile.app_metadata?.provider !== "google") {
+    const settings = await getSettings().catch(() => reject("تعذّر التحقّق من الجلسة. أعد المحاولة.", 503))
+    if (settings.autoconfirm !== false) return null
+  }
   const display = profile.user_metadata?.full_name || profile.user_metadata?.name
   const email = profile.email.trim().toLowerCase()
   return {

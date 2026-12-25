@@ -1769,6 +1769,9 @@ dialog::backdrop {
   border-radius: 20px;
   scroll-margin-top: 90px;
 }
+#file-details {
+  scroll-margin-top: 90px;
+}
 .paper h2 {
   font-size: 1.12rem;
 }
@@ -1843,5 +1846,22 @@ footer {
   .browse .filterbar select {
     width: 100%;
     min-width: 0;
+  }
+}
+
+/* Keep account actions reachable on short phone viewports; the sticky footer
+   could obscure the login submit button while scrolling the dialog. */
+@media (max-width: 760px) {
+  dialog:has(.authForm) {
+    max-height: 94dvh;
+    overscroll-behavior: contain;
+  }
+  dialog:has(.authForm) .modalFoot {
+    position: static;
+    box-shadow: none;
+    min-height: 44px;
+  }
+  .infoPane .actions .previewAction {
+    flex: 1 0 100%;
   }
 }
