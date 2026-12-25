@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
-import { ArrowRight, BookOpenCheck, Heart, Link2, Star, ShoppingCart } from "lucide-react"
+import { ArrowRight, BookOpenCheck, Heart, Link2, MessageCircle, Star, ShoppingCart } from "lucide-react"
 import { FileInfo, DownloadLink, Empty } from "./components"
-import type { Store, Product } from "./catalog"
+import { price, type Store, type Product } from "./catalog"
 import type { Send } from "./manage"
 
 function Preview({ p }: { p: Product }) {
@@ -186,7 +186,29 @@ export function FilePage({
                 <ShoppingCart />
                 {d.cart.includes(id) ? "عرض السلّة" : "أضف إلى السلّة"}
               </button>
-            ) : null}
+            ) : (
+              <a
+                className="primary"
+                href={
+                  "https://wa.me/96170652944?text=" +
+                  encodeURIComponent(
+                    "مرحبًا، أريد طلب «" +
+                      p.title +
+                      "» من دَفتر.\nالسعر: " +
+                      price(p.cents) +
+                      "\n" +
+                      location.origin +
+                      "/file/" +
+                      p.id,
+                  )
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle />
+                اطلب عبر واتساب
+              </a>
+            )}
             <button className="secondary" aria-pressed={saved} onClick={() => toggle(p, "saved")}>
               <Heart fill={saved ? "currentColor" : "none"} />
               {saved ? "محفوظ" : "حفظ"}
@@ -196,7 +218,9 @@ export function FilePage({
             </a>
           </div>
           {!!p.cents && !paid && !owned && !author && !d.user?.admin && (
-            <small>النسخة الكاملة متاحة للشراء قريبًا. يمكنك الاطّلاع على المعاينة الآن.</small>
+            <small>
+              الدفع عبر Whish على الرقم <bdi dir="ltr">70 652 944</bdi>، ويُرسل الملف بعد تأكيد الدفع.
+            </small>
           )}
           {owned && !author && (
             <div className="actions">
