@@ -161,7 +161,6 @@ export function Card({
   fav,
   toggle,
   owned,
-  payment,
 }: {
   p: Product
   open: () => void
@@ -212,7 +211,7 @@ export function Card({
           </span>
         </div>
         <div className="price">
-          <strong dir="auto">{owned ? "في مكتبتي" : p.cents && !payment ? "قريبًا" : price(p.cents)}</strong>
+          <strong dir="auto">{owned ? "في مكتبتي" : price(p.cents)}</strong>
           {p.status === "published" ? (
             <a className="previewLink" href={"/file/" + p.id + "#preview"}>
               <BookOpen size={17} />
@@ -394,7 +393,6 @@ export function Upload({
 }
 export function FileInfo({
   p,
-  payment = true,
   full = false,
 }: {
   p: Product
@@ -408,7 +406,7 @@ export function FileInfo({
       </div>
       <div className="row">
         <b className="purple">{p.kind}</b>
-        <strong dir="auto">{!payment && p.cents ? "قريبًا" : price(p.cents)}</strong>
+        <strong dir="auto">{price(p.cents)}</strong>
       </div>
       {full ? <h1>{p.title}</h1> : <h2>{p.title}</h2>}
       <div className="meta wrap">
