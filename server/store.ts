@@ -408,7 +408,7 @@ export async function act(e: Env, a: Actor | null, b: Data) {
       action === "editDraft"
         ? query(
             e,
-            "UPDATE files SET title=?,cents=?,description=?,preview=?" + guard,
+            "UPDATE files SET title=?,cents=?,description=?,preview=? WHERE id=? AND owner=? AND status IN ('review','published')",
             text(b.title, 3, 100),
             integer(b.cents, 0, 50000),
             text(b.description, 15, 1600),
