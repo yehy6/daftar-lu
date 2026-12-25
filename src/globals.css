@@ -1865,3 +1865,55 @@ footer {
     flex: 1 0 100%;
   }
 }
+
+/* Mobile touch targets and spacing: keep every control reachable with a thumb. */
+@media (max-width: 760px) {
+  .icon,
+  .icon.mobile,
+  .headTools .icon {
+    min-height: 44px;
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+  }
+  .disc {
+    min-width: 40px;
+    width: 40px;
+    height: 40px;
+  }
+  .search input {
+    min-height: 40px;
+    padding: 8px 0;
+  }
+  .search .primary {
+    min-height: 44px;
+  }
+  .tabs button,
+  .range button {
+    min-height: 44px;
+  }
+  .card .kindLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 2px 2px;
+  }
+  .card .previewLink {
+    min-height: 40px;
+    padding: 2px 0;
+  }
+  .mobileBar button {
+    min-height: 52px;
+    justify-content: center;
+    padding: 2px 0;
+  }
+  .filterbar {
+    gap: 8px;
+  }
+  footer button,
+  footer a {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
