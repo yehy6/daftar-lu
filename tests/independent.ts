@@ -1,4 +1,5 @@
 // @ts-nocheck
+import "./arabic-counts"
 import { canOpenPanel, canPublish } from "../src/catalog"
 import { part, assemble } from "../server/upload"
 import handler from "../netlify/functions/api"

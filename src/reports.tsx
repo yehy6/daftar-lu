@@ -1,4 +1,3 @@
-"use client"
 import { useEffect, useState } from "react"
 import { FileDown, ChartColumn, Users, GraduationCap } from "lucide-react"
 import { type Report, type Publisher } from "./catalog"

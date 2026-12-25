@@ -64,7 +64,7 @@ export function Auth({
       oauthLogin("google")
     } catch (error) {
       if (error instanceof Error && error.message === "Redirecting to OAuth provider") return
-      say("تعذّر الاتصال بغوغل. أعد المحاولة.")
+      say("تعذّر الاتصال بـGoogle. أعد المحاولة.")
     }
   }
   if (conf === undefined) return <p role="status">جارٍ تحميل طرق الدخول…</p>

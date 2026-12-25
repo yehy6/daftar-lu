@@ -1,4 +1,3 @@
-"use client"
 import { Copy, Check } from "lucide-react"
 import { useState } from "react"
 import { universities, grades, majorList, college, uniOther, type Store } from "./catalog"

@@ -1,4 +1,3 @@
-"use client"
 import Reports from "./reports"
 import { useState } from "react"
 import {
