@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /api/
+Disallow: /preview/
+Disallow: /routes/
+Sitemap: https://daftar-lu.netlify.app/sitemap.xml
