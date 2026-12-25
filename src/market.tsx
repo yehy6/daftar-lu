@@ -644,7 +644,7 @@ export default function Market({
                   <br />
                   <em>بمكان واحد.</em>
                 </h1>
-                <p>ملخّصات، أبحاث ونماذج امتحانات من طلّاب جامعتك.</p>
+                <p>ملخّصات، أبحاث ونماذج امتحانات مجانية ومدفوعة من طلّاب جامعات لبنان.</p>
                 {searchBar}
               </div>
               <img className="campus" src="/campus.webp" fetchPriority="high" alt="" />
@@ -815,7 +815,7 @@ export default function Market({
                     filter.q
                       ? "لا توجد ملفات تطابق بحثك"
                       : featuredOnly
-                        ? "لا توجد ملفات مميّزة بهذه الخيارات"
+                        ? "لا توجد ملفات مميّزة حاليًا"
                         : !d.catalog.length
                           ? "لا توجد ملفات منشورة بعد"
                           : "لا توجد ملفات مطابقة حاليًا"
@@ -836,11 +836,8 @@ export default function Market({
                         امسح البحث
                       </button>
                     )}
-                    <button className="secondary" onClick={() => go({})}>
-                      كل الملفات
-                    </button>
-                    <button className="primary" onClick={() => go()}>
-                      تصفّح الاختصاصات
+                    <button className="primary" onClick={() => featuredOnly ? patch({}, false) : go({})}>
+                      {featuredOnly ? "تصفّح كل الملفات" : "عرض كل الملفات"}
                     </button>
                   </div>
                 </Empty>
@@ -1208,8 +1205,9 @@ export default function Market({
                 المحتوى، ويُمنع نشر مواد مسرّبة أو بيانات خاصة.
               </p>
               <p>
-                الأسعار بالدولار الأميركي. عند تفعيل الدفع تُدخَل بيانات البطاقة في صفحة البوابة. لتقديم طلب
-                استرداد أو الإبلاغ عن انتهاك أو طلب حذف بياناتك، تواصل مع الإدارة.
+                الأسعار بالدولار الأميركي. عند طلب ملف عبر واتساب، يُنسَّق الدفع المحلي عبر Whish ويُرسل الملف
+                بعد تأكيد الدفع. عند تفعيل الدفع بالبطاقة تُدخَل بيانات البطاقة في صفحة البوابة. لتقديم طلب استرداد
+                أو الإبلاغ عن انتهاك أو طلب حذف بياناتك، تواصل مع الإدارة.
               </p>
               <button className="secondary" onClick={() => open("support")}>
                 تواصل معنا

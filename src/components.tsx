@@ -437,7 +437,8 @@ export function FileInfo({
       </div>
       <small>
         الناشر {p.author}
-        {p.rating != null ? " · ★ " + p.rating + " / 5" : ""}
+        {p.rating != null ? " · ★ " + p.rating + " / 5" : " · لا تقييمات بعد"}
+        {p.downloads != null ? " · عدد التنزيلات: " + p.downloads : ""}
       </small>
     </>
   )

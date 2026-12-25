@@ -6,6 +6,7 @@ import { callback } from "../../server/callback"
 import { report } from "../../server/reports"
 import { memberEndpoint, memberFromSession } from "../../server/members"
 import { assemble, part } from "../../server/upload"
+import { shopPayload } from "../../server/shop-request"
 export const config: Config = { path: "/api/*" }
 const json = (data: unknown, status = 200) =>
   Response.json(data, {
@@ -62,10 +63,7 @@ export default async function handler(req: Request, ctx: Context) {
       reject("طلب غير مسموح.", 403)
     if (!a) reject("سجّل الدخول أولًا.", 401)
     if (path === "/api/upload") return json(await part(env, a, req, p))
-    const b = req.headers.get("content-type")?.includes("multipart")
-      ? Object.fromEntries((await req.formData()).entries())
-      : await req.json()
-    if (!b || typeof b !== "object" || Array.isArray(b)) reject("طلب غير صالح.")
+    const b = await shopPayload(req)
     if (b.action === "issue" && b.forward === true) await limit(env, ctx.ip, "help.ip", 20, 3600)
     if (b.action === "submit" && b.batch) b.file = await assemble(env, a, b)
     return json(await act(env, a, b))

@@ -36,7 +36,7 @@ function Preview({ p }: { p: Product }) {
     if (location.hash === "#preview") document.getElementById("preview")?.scrollIntoView()
   }, [])
   return (
-    <section className="paper stack" id="preview">
+    <section className="paper stack" id="preview" tabIndex={-1}>
       <div className="row">
         <h2>معاينة الملف</h2>
         <small>
@@ -76,6 +76,7 @@ function Preview({ p }: { p: Product }) {
         </>
       )}
       <small>للاستخدام الدراسي الشخصي فقط. يُمنع إعادة البيع أو التوزيع.</small>
+      <a className="text" href="#file-details">العودة إلى تفاصيل الملف</a>
     </section>
   )
 }
@@ -98,7 +99,8 @@ export function FilePage({
 }) {
   const found = d.catalog.find((item) => item.id === id)
   const [extra, set] = useState<Product | null>(),
-    [failed, fail] = useState(false)
+    [failed, fail] = useState(false),
+    [copied, setCopied] = useState(false)
   useEffect(() => {
     if (found) return
     const c = new AbortController()
@@ -114,6 +116,11 @@ export function FilePage({
       })
     return () => c.abort()
   }, [id, found])
+  useEffect(() => {
+    if (!copied) return
+    const timeout = window.setTimeout(() => setCopied(false), 4000)
+    return () => window.clearTimeout(timeout)
+  }, [copied])
   const p = found || extra
   useEffect(() => {
     if (p) document.title = p.title + " | دَفتر"
@@ -149,6 +156,7 @@ export function FilePage({
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(link)
+              setCopied(true)
               tell("نُسخ رابط الملف")
             } catch {
               window.prompt("انسخ رابط الملف", link)
@@ -156,11 +164,11 @@ export function FilePage({
           }}
         >
           <Link2 size={18} />
-          نسخ الرابط
+          {copied ? "نُسخ الرابط" : "نسخ الرابط"}
         </button>
       </div>
       <div className="fileCols">
-        <section className="stack infoPane">
+        <section className="stack infoPane" id="file-details" tabIndex={-1}>
           <FileInfo p={p} payment={paid} full />
           <div className="actions">
             {owned || author || d.user?.admin ? (
@@ -213,13 +221,13 @@ export function FilePage({
               <Heart fill={saved ? "currentColor" : "none"} />
               {saved ? "محفوظ" : "حفظ"}
             </button>
-            <a className="text" href={"/preview/" + p.id + "/1"} target="_blank" rel="noopener noreferrer">
-              معاينة PDF
+            <a className="secondary previewAction" href="#preview">
+              معاينة الملف
             </a>
           </div>
           {!!p.cents && !paid && !owned && !author && !d.user?.admin && (
             <small>
-              الدفع عبر Whish على الرقم <bdi dir="ltr">70 652 944</bdi>، ويُرسل الملف بعد تأكيد الدفع.
+              الدفع عبر Whish على الرقم <bdi dir="ltr">70 652 944</bdi>، والسعر بالدولار الأميركي، ويُرسل الملف بعد تأكيد الدفع.
             </small>
           )}
           {owned && !author && (

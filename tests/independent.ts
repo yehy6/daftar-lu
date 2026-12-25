@@ -1,5 +1,7 @@
 // @ts-nocheck
 import "./arabic-counts"
+import "./shop-request"
+import "./file-page"
 import { canOpenPanel, canPublish } from "../src/catalog"
 import { part, assemble } from "../server/upload"
 import handler from "../netlify/functions/api"
@@ -84,6 +86,8 @@ try {
     account.confirmed_at = new Date().toISOString()
     for (code of [400, 401, 403]) assert.equal(await verifiedIdentity(context), null)
     code = 503
+    await refuse(verifiedIdentity(context), 503)
+    globalThis.fetch = async () => new Response("<invalid>", { status: 200, headers: { "Content-Type": "text/html" } })
     await refuse(verifiedIdentity(context), 503)
     console.log("PASS Google session, verified profile, metadata isolation, unconfirmed and expired sessions")
   } finally {
