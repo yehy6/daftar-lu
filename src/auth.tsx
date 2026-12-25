@@ -280,7 +280,7 @@ export function Auth({
         </a>
       )}
       {close && (
-        <button disabled={pending} onClick={close}>
+        <button className="modalFoot" disabled={pending} onClick={close}>
           متابعة التصفّح
         </button>
       )}
