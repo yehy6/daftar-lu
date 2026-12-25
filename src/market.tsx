@@ -47,6 +47,7 @@ import {
   languages,
 } from "./catalog"
 import { countFiles } from "./plural"
+import { ActiveFilters, DiscoveryHero, type FilterChip } from "./discovery"
 const titles: Record<string, string> = {
   auth: "حساب دَفتر",
   account: "حسابي",
@@ -518,10 +519,10 @@ export default function Market({
   )
   const links = (
     <>
-      <button className={!explore ? "active" : ""} onClick={() => go()}>
+      <button className={!explore && !fileId ? "active" : ""} aria-current={!explore && !fileId ? "page" : undefined} onClick={() => go()}>
         الرئيسية
       </button>
-      <button className={explore ? "active" : ""} onClick={() => go({})}>
+      <button className={explore ? "active" : ""} aria-current={explore ? "page" : undefined} onClick={() => go({})}>
         <Compass />
         استكشف
       </button>
@@ -585,16 +586,31 @@ export default function Market({
       <button className="primary">بحث</button>
     </form>
   )
+  const activeFilters: FilterChip[] = [
+    ...(filter.q ? [{ key: "q", label: filter.q, onRemove: () => patch({ q: "" }) }] : []),
+    ...(filter.uni !== anyUni ? [{ key: "uni", label: filter.uni, onRemove: () => patch({ uni: anyUni }) }] : []),
+    ...(filter.major !== anyMajor ? [{ key: "major", label: filter.major, onRemove: () => patch({ major: anyMajor }) }] : []),
+    ...(filter.year ? [{ key: "year", label: grades[filter.year], onRemove: () => patch({ year: 0 }) }] : []),
+    ...(filter.kind !== anyKind ? [{ key: "kind", label: filter.kind, onRemove: () => patch({ kind: anyKind }) }] : []),
+    ...(filter.lang !== anyLang ? [{ key: "lang", label: filter.lang, onRemove: () => patch({ lang: anyLang }) }] : []),
+    ...(payment && filter.cost !== state0.cost ? [{ key: "cost", label: filter.cost, onRemove: () => patch({ cost: state0.cost }) }] : []),
+  ]
   const detail = picked
   return (
     <>
+      <a className="skipToContent" href="#main-content" onClick={(e) => {
+        e.preventDefault()
+        const main = document.getElementById("main-content")
+        main?.focus({ preventScroll: true })
+        main?.scrollIntoView()
+      }}>انتقل إلى المحتوى</a>
       <header>
         <div className="shell head">
           <button onClick={() => open("menu")} className="icon mobile" aria-label="القائمة">
             <Menu />
           </button>
           <Brand />
-          <nav>{links}</nav>
+          <nav aria-label="التنقّل الرئيسي">{links}</nav>
           <div className="headTools">
             <button className="icon" aria-label="المفضّلة" onClick={() => open("saved")}>
               <Heart />
@@ -618,7 +634,7 @@ export default function Market({
           </div>
         </div>
       </header>
-      <main className="shell">
+      <main className="shell" id="main-content" tabIndex={-1}>
         {error && (
           <button className="warning" onClick={() => load().catch(() => err(true))}>
             تعذّر تحميل البيانات. اضغط لإعادة المحاولة.
@@ -637,18 +653,12 @@ export default function Market({
           />
         ) : !explore ? (
           <>
-            <section className="hero">
-              <div className="copy">
-                <h1>
-                  ملفّاتك الجامعيّة
-                  <br />
-                  <em>بمكان واحد.</em>
-                </h1>
-                <p>ملخّصات، أبحاث ونماذج امتحانات مجانية ومدفوعة من طلّاب جامعات لبنان.</p>
-                {searchBar}
-              </div>
-              <img className="campus" src="/campus.webp" fetchPriority="high" alt="" />
-            </section>
+            <DiscoveryHero
+              payment={payment}
+              search={searchBar}
+              onBrowse={() => go({})}
+              onKind={(kind) => go({ kind })}
+            />
             {!!featuredFiles.length && (
               <section>
                 <div className="sectionTitle">
@@ -660,9 +670,31 @@ export default function Market({
                 {cards(featuredFiles.slice(0, 4))}
               </section>
             )}
+            <section className="homeLatest">
+              <div className="sectionTitle">
+                <div className="discoveryHeading">
+                  <h2>أحدث الملفات</h2>
+                  <p>اطّلع على التفاصيل والمعاينة قبل اختيار الملف.</p>
+                </div>
+                <button className="text flex" onClick={() => go({})}>
+                  <Compass />
+                  استكشف الكل
+                </button>
+              </div>
+              {d.catalog.length ? (
+                cards(d.catalog.slice(0, 4))
+              ) : (
+                <Empty title="لا توجد ملفات منشورة بعد" icon={<FolderOpen />}>
+                  <p>ستظهر هنا أحدث الملفات من مختلف الاختصاصات.</p>
+                </Empty>
+              )}
+            </section>
             <section className="majors">
               <div className="sectionTitle">
-                <h2>اختر اختصاصك</h2>
+                <div className="discoveryHeading">
+                  <h2>تصفّح حسب الاختصاص</h2>
+                  <p>اختر المجال والسنة الدراسية للوصول إلى الملفات المناسبة.</p>
+                </div>
                 <div className="actions">
                   <Select
                     label="اختر جامعتك"
@@ -706,22 +738,6 @@ export default function Market({
                 </button>
               </section>
             )}
-            <section>
-              <div className="sectionTitle">
-                <h2>أحدث الملفات</h2>
-                <button className="text flex" onClick={() => go({})}>
-                  <Compass />
-                  استكشف الكل
-                </button>
-              </div>
-              {d.catalog.length ? (
-                cards(d.catalog.slice(0, 4))
-              ) : (
-                <Empty title="لا توجد ملفات منشورة بعد" icon={<FolderOpen />}>
-                  <p>ستظهر هنا أحدث الملفات من مختلف الاختصاصات.</p>
-                </Empty>
-              )}
-            </section>
           </>
         ) : (
           <>
@@ -763,7 +779,7 @@ export default function Market({
                 )}
               </div>
               <div className="row results">
-                <strong>{countFiles(result.total)}</strong>
+                <strong aria-live="polite">{waiting ? "جارٍ تحديث النتائج…" : countFiles(result.total)}</strong>
                 <Select
                   label="ترتيب"
                   icon={<ArrowDownWideNarrow />}
@@ -772,34 +788,7 @@ export default function Market({
                   onChange={(sort) => patch({ sort })}
                 />
               </div>
-              {(filter.major !== anyMajor ||
-                filter.year !== 0 ||
-                filter.uni !== anyUni ||
-                filter.q ||
-                filter.kind !== anyKind ||
-                filter.lang !== anyLang ||
-                filter.cost !== state0.cost) && (
-                <div className="actions">
-                  {[
-                    filter.q,
-                    filter.uni !== anyUni ? filter.uni : "",
-                    filter.major !== anyMajor ? filter.major : "",
-                    filter.year ? grades[filter.year] : "",
-                    filter.kind !== anyKind ? filter.kind : "",
-                    filter.lang !== anyLang ? filter.lang : "",
-                    filter.cost !== state0.cost ? filter.cost : "",
-                  ]
-                    .filter(Boolean)
-                    .map((v, i) => (
-                      <span key={i} className="tag">
-                        {v}
-                      </span>
-                    ))}
-                  <button className="text" onClick={() => go({})}>
-                    مسح الفلاتر
-                  </button>
-                </div>
-              )}
+              <ActiveFilters chips={activeFilters} clear={() => go({}, featuredOnly)} />
               {failed ? (
                 <button className="warning" onClick={() => patch({})}>
                   تعذّر تحميل الملفات. إعادة المحاولة
@@ -851,12 +840,12 @@ export default function Market({
           </>
         )}
       </main>
-      <div className="mobileBar">
-        <button aria-pressed={!explore} onClick={() => go()}>
+      <div className="mobileBar" role="navigation" aria-label="التنقّل السفلي">
+        <button aria-current={!explore && !fileId ? "page" : undefined} onClick={() => go()}>
           <House />
           الرئيسية
         </button>
-        <button aria-pressed={explore} onClick={() => go({})}>
+        <button aria-current={explore ? "page" : undefined} onClick={() => go({})}>
           <Compass />
           استكشف
         </button>

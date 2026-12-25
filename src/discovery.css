@@ -1,0 +1,143 @@
+/* Public discovery: preserve the existing identity, make the next steps visible. */
+.discoveryKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #4b2db0;
+  background: #fff9;
+  border: 1px solid #d9d0ff;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-weight: 650;
+  font-size: 0.78rem;
+  margin-bottom: 11px;
+}
+.discoveryHero .copy {
+  position: relative;
+  z-index: 1;
+}
+.discoveryShortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.discoveryBrowse,
+.discoveryShortcut,
+.discoveryFilterChip,
+.discoveryClear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  max-width: 100%;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 610;
+}
+.discoveryBrowse {
+  color: #fff;
+  background: #4d26bf;
+  border: 1px solid #4d26bf;
+  padding: 7px 12px;
+}
+.discoveryBrowse:hover {
+  color: #fff;
+  background: #3c169c;
+}
+.discoveryShortcut,
+.discoveryFilterChip {
+  background: #fff;
+  border: 1px solid #d9d0f2;
+  color: #4b2db0;
+  padding: 6px 10px;
+}
+.discoveryShortcut:hover,
+.discoveryFilterChip:hover {
+  color: #3c169c;
+  background: #f0ebff;
+  border-color: #ae98ef;
+}
+.discoveryFilters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0 0;
+}
+.discoveryFilterChip span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.discoveryFilterChip svg {
+  flex-shrink: 0;
+}
+.discoveryFilterLabel {
+  color: var(--dim);
+  font-size: 0.82rem;
+  font-weight: 550;
+}
+.discoveryClear {
+  padding: 5px 10px;
+}
+.discoveryHeading p {
+  color: var(--dim);
+  font-size: 0.88rem;
+  font-weight: 440;
+  margin-top: 4px;
+}
+.homeLatest {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+@media (max-width: 760px) {
+  .discoveryShortcuts {
+    justify-content: center;
+    gap: 6px;
+  }
+  .discoveryKicker {
+    margin-bottom: 8px;
+  }
+  .discoveryBrowse,
+  .discoveryShortcut,
+  .discoveryFilterChip,
+  .discoveryClear {
+    min-height: 44px;
+  }
+  .discoveryHeading p {
+    font-size: 0.82rem;
+  }
+}
+
+/* Screen-reader and keyboard entry point without changing visual layout. */
+.skipToContent {
+  position: fixed;
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  z-index: 20;
+  background: #fff;
+  color: #37188f;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 2px solid #4d26bf;
+  font-weight: 650;
+  transform: translateY(-180%);
+}
+.skipToContent:focus {
+  transform: translateY(0);
+  outline: 3px solid #4d26bf;
+  outline-offset: 3px;
+}
+.mobileBar button[aria-current="page"] {
+  color: var(--purple);
+  font-weight: 650;
+}
+.discoveryShortcuts button:focus-visible,
+.discoveryFilters button:focus-visible,
+nav button:focus-visible,
+.mobileBar button:focus-visible {
+  outline: 3px solid #4d26bf;
+  outline-offset: 3px;
+}
