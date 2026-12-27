@@ -42,7 +42,6 @@ export function Auth({
 }) {
   const [conf, set] = useState<Settings | null>(),
     [page, mode] = useState(reset ? "reset" : location.pathname === "/signup" ? "signup" : "login"),
-    [email, address] = useState(""),
     [msg, say] = useState(""),
     [pending, wait] = useState(false),
     [show, peek] = useState(false),
@@ -122,12 +121,16 @@ export function Auth({
         <form
           className="stack authForm"
           key={page}
+          method="post"
           onSubmit={async (ev) => {
             ev.preventDefault()
             if (pending) return
             const values = new FormData(ev.currentTarget),
               pwd = String(values.get("password") || ""),
-              mail = email.trim().toLowerCase()
+              // Read the address from the submitted form, not from React state: browser
+              // autofill and password managers set the field without firing onChange, and a
+              // controlled input then posts an empty email and silently fails.
+              mail = String(values.get("email") || "").trim().toLowerCase()
             wait(true)
             say("")
             remember()
@@ -167,17 +170,23 @@ export function Auth({
                 }
               }
               finish()
-            } catch {
+            } catch (err) {
+              const status = (err as { status?: number } | null)?.status
+              const generic = enter
+                ? "تحقّق من البريد وكلمة السرّ وتأكيد الحساب. إن سجّلت عبر Google، استخدم زرّ Google."
+                : forgot
+                  ? "تعذّر إرسال الرابط الآن. أعد المحاولة لاحقًا."
+                  : old
+                    ? "تحقّق من البريد ورمز الاستعادة القديم."
+                    : renew
+                      ? "تعذّر تعيين كلمة السرّ. اطلب رابطًا جديدًا."
+                      : "تعذّر إنشاء الحساب. حاول تسجيل الدخول أو استعادة كلمة السرّ."
               say(
-                enter
-                  ? "تحقّق من البريد وكلمة السرّ وتأكيد الحساب. إن سجّلت عبر Google، استخدم زرّ Google."
-                  : forgot
-                    ? "تعذّر إرسال الرابط الآن. أعد المحاولة لاحقًا."
-                    : old
-                      ? "تحقّق من البريد ورمز الاستعادة القديم."
-                      : renew
-                        ? "تعذّر تعيين كلمة السرّ. اطلب رابطًا جديدًا."
-                        : "تعذّر إنشاء الحساب. حاول تسجيل الدخول أو استعادة كلمة السرّ.",
+                status === 422 && create
+                  ? "هذا البريد مسجّل بالفعل. سجّل الدخول أو استعد كلمة السرّ."
+                  : status === 422 && forgot
+                    ? "تحقّق من البريد المكتوب ثم أعد المحاولة."
+                    : generic,
               )
             } finally {
               wait(false)
@@ -200,8 +209,6 @@ export function Auth({
                 autoComplete="email"
                 placeholder="name@example.com"
                 dir="ltr"
-                value={email}
-                onChange={(e) => address(e.target.value)}
               />
             </label>
           )}
@@ -240,6 +247,11 @@ export function Auth({
               نسيت كلمة السرّ؟
             </button>
           )}
+          {msg && (
+            <p role="alert" className="note">
+              {msg}
+            </p>
+          )}
           <button className="primary" disabled={pending}>
             {pending
               ? "لحظة…"
@@ -254,11 +266,6 @@ export function Auth({
         </form>
       ) : (
         <p>التسجيل بالبريد غير متاح حاليًا.</p>
-      )}
-      {msg && (
-        <p role="status" className="note">
-          {msg}
-        </p>
       )}
       {forgot && !privateOnly && (
         <button disabled={pending} onClick={() => change("old")}>
