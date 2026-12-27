@@ -13,6 +13,7 @@ const routes = {
   saved: "المفضّلة",
   account: "حسابي",
   orders: "طلباتي",
+  privacy: "الخصوصية والاستخدام",
 }
 mkdirSync("dist/routes", { recursive: true })
 for (const [slug, name] of Object.entries(routes)) {
@@ -27,6 +28,6 @@ for (const [slug, name] of Object.entries(routes)) {
     )
   writeFileSync(
     "dist/routes/" + slug + ".html",
-    ["explore", "contact"].includes(slug) ? page : page.replace("index,follow", "noindex,nofollow"),
+    ["explore", "contact", "privacy"].includes(slug) ? page : page.replace("index,follow", "noindex,nofollow"),
   )
 }
