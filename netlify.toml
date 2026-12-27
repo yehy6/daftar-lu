@@ -77,3 +77,8 @@
   from = "/orders"
   to = "/routes/orders.html"
   status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/routes/privacy.html"
+  status = 200

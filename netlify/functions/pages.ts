@@ -34,6 +34,7 @@ export default async function handler(req: Request, ctx: Context) {
       "/",
       "/explore",
       "/contact",
+      "/privacy",
       ...results.filter((f) => valid(f.id)).map((f) => "/file/" + f.id),
     ]
     return new Response(

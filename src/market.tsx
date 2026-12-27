@@ -48,6 +48,7 @@ import {
 } from "./catalog"
 import { countFiles } from "./plural"
 import { ActiveFilters, DiscoveryHero, type FilterChip } from "./discovery"
+import { PrivacyText } from "./privacy"
 const titles: Record<string, string> = {
   auth: "حساب دَفتر",
   account: "حسابي",
@@ -179,6 +180,7 @@ export default function Market({
     [finder, find] = useState("")
   const [fileId, setID] = useState(() => location.pathname.match(/^\/file\/([a-f0-9-]{36})$/)?.[1] || "")
   const [explore, changePage] = useState(location.pathname === "/explore"),
+    [privacy, setPrivacy] = useState(location.pathname === "/privacy"),
     [filter, change] = useState<Filters>(() => readView(initial)),
     [featuredOnly, only] = useState(new URLSearchParams(location.search).get("featured") === "1")
   const [need, setNeed] = useState(""),
@@ -283,6 +285,7 @@ export default function Market({
         browse = location.pathname === "/explore",
         featured = browse && new URLSearchParams(location.search).get("featured") === "1"
       changePage(browse)
+      setPrivacy(location.pathname === "/privacy")
       setID(location.pathname.match(/^\/file\/([a-f0-9-]{36})$/)?.[1] || "")
       change(f)
       term(f.q)
@@ -354,7 +357,9 @@ export default function Market({
     if (fileId) return
     const headline = popup
       ? titles[popup]
-      : explore
+      : privacy
+        ? "الخصوصية والاستخدام"
+        : explore
         ? filter.q
           ? "البحث عن «" + filter.q + "»"
           : "استكشف الملفات"
@@ -368,11 +373,11 @@ export default function Market({
       .querySelector('meta[name="robots"]')
       ?.setAttribute(
         "content",
-        ["/", "/explore", "/contact"].includes(location.pathname) || /^\/file\/[a-f0-9-]{36}$/.test(location.pathname)
+        ["/", "/explore", "/contact", "/privacy"].includes(location.pathname) || /^\/file\/[a-f0-9-]{36}$/.test(location.pathname)
           ? "index,follow"
           : "noindex,nofollow",
       )
-  }, [fileId, explore, popup, filter])
+  }, [fileId, explore, privacy, popup, filter])
   function go(f?: Partial<Filters>, featured = false) {
     const v = { ...state0, ...f }
     v.q = v.q.trim()
@@ -384,6 +389,7 @@ export default function Market({
     term(v.q)
     change(v)
     changePage(!!f)
+    setPrivacy(false)
     only(featured)
     more(16)
     window.scrollTo({ top: 0 })
@@ -519,7 +525,7 @@ export default function Market({
   )
   const links = (
     <>
-      <button className={!explore && !fileId ? "active" : ""} aria-current={!explore && !fileId ? "page" : undefined} onClick={() => go()}>
+      <button className={!explore && !fileId && !privacy ? "active" : ""} aria-current={!explore && !fileId && !privacy ? "page" : undefined} onClick={() => go()}>
         الرئيسية
       </button>
       <button className={explore ? "active" : ""} aria-current={explore ? "page" : undefined} onClick={() => go({})}>
@@ -640,7 +646,12 @@ export default function Market({
             تعذّر تحميل البيانات. اضغط لإعادة المحاولة.
           </button>
         )}
-        {fileId ? (
+        {privacy ? (
+          <section className="paper stack">
+            <h1>الخصوصية والاستخدام</h1>
+            <PrivacyText />
+          </section>
+        ) : fileId ? (
           <FilePage
             key={fileId}
             id={fileId}
@@ -841,7 +852,7 @@ export default function Market({
         )}
       </main>
       <div className="mobileBar" role="navigation" aria-label="التنقّل السفلي">
-        <button aria-current={!explore && !fileId ? "page" : undefined} onClick={() => go()}>
+        <button aria-current={!explore && !fileId && !privacy ? "page" : undefined} onClick={() => go()}>
           <House />
           الرئيسية
         </button>
@@ -863,7 +874,7 @@ export default function Market({
           <Brand />
           <p>منصّة طلّابية مستقلّة عن الجامعات.</p>
           <button onClick={() => open("support")}>تواصل معنا</button>
-          <button onClick={() => open("terms")}>الخصوصية والاستخدام</button>
+          <a href="/privacy">الخصوصية والاستخدام</a>
         </div>
       </footer>
       {popup && (
@@ -1180,24 +1191,7 @@ export default function Market({
           )}
           {popup === "terms" && (
             <div className="stack">
-              <h3>حسابك وبياناتك</h3>
-              <p>
-                يمكنك الدخول بالبريد وكلمة السرّ أو بحساب Google عند تفعيله. نحفظ بريدك واسمك ومعرّف حسابك
-                وتفضيلات الدراسة والمفضّلة وسجل الطلبات. تظهر رسالتك وبريد حسابك للإدارة، وتُنقل نسخة منهما عبر
-                FormSubmit الذي يحتفظ بالرسائل لمدة 30 يومًا. يظهر اسم الناشر مع ملفاته. نستخدم ملفات تعريف
-                الارتباط لتسجيل الدخول. تُستعاد الحسابات المؤكّدة عبر البريد. للحسابات المحليّة القديمة رمز
-                استعادة يمكن تجديده من «حسابي».
-              </p>
-              <h3>الشراء وحقوق النشر</h3>
-              <p>
-                الملفات للاستخدام الدراسي الشخصي. يُمنع إعادة بيعها أو تسليمها كعمل شخصي. يجب امتلاك حقوق
-                المحتوى، ويُمنع نشر مواد مسرّبة أو بيانات خاصة.
-              </p>
-              <p>
-                الأسعار بالدولار الأميركي. عند طلب ملف عبر واتساب، يُنسَّق الدفع المحلي عبر Whish ويُرسل الملف
-                بعد تأكيد الدفع. عند تفعيل الدفع بالبطاقة تُدخَل بيانات البطاقة في صفحة البوابة. لتقديم طلب استرداد
-                أو الإبلاغ عن انتهاك أو طلب حذف بياناتك، تواصل مع الإدارة.
-              </p>
+              <PrivacyText />
               <button className="secondary" onClick={() => open("support")}>
                 تواصل معنا
               </button>
